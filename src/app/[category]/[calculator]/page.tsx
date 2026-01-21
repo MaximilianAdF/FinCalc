@@ -19,6 +19,10 @@ import { CashOnCashCalculator } from "@/components/calculators/CashOnCashCalcula
 import { CapRateCalculator } from "@/components/calculators/CapRateCalculator";
 import { BaristaFlamingoCalculator } from "@/components/calculators/BaristaFlamingoFireCalculator";
 import { CoastFireCalculator } from "@/components/calculators/CoastFireCalculator";
+import { CompoundInterestCalculator } from "@/components/calculators/CompoundInterestCalculator";
+import { MortgageCalculator } from "@/components/calculators/MortgageCalculator";
+import { StartupRunwayCalculator } from "@/components/calculators/StartupRunwayCalculator";
+import { HsaVsTraditionalCalculator } from "@/components/calculators/HsaVsTraditionalCalculator";
 
 // Map of calculator IDs to components
 const CALCULATOR_COMPONENTS: Record<string, React.ComponentType> = {
@@ -39,6 +43,10 @@ const CALCULATOR_COMPONENTS: Record<string, React.ComponentType> = {
   "cap-rate": CapRateCalculator,
   "barista-flamingo-fire": BaristaFlamingoCalculator,
   "coast-fire": CoastFireCalculator,
+  "compound-interest": CompoundInterestCalculator,
+  "mortgage-calculator": MortgageCalculator,
+  "startup-runway": StartupRunwayCalculator,
+  "hsa-vs-traditional": HsaVsTraditionalCalculator,
 };
 
 type Props = {

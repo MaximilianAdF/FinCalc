@@ -15,6 +15,116 @@ export type Category = {
 
 export const CATEGORIES: Category[] = [
   {
+    id: "investing",
+    name: "Investing & Wealth",
+    description: "Grow your net worth with compound interest and smart allocation.",
+    calculators: [
+        {
+            id: "compound-interest",
+            name: "Compound Interest Explorer",
+            description: "Visualize how your money grows over time with the power of compounding.",
+            href: "/investing/compound-interest",
+            content: `
+              <div class="space-y-12">
+                <section>
+                  <h2 class="text-3xl font-serif font-bold text-slate-900 dark:text-slate-100 mb-6">The Eighth Wonder of the World: A Deep Dive into Compound Interest</h2>
+                  <p>Albert Einstein famously called compound interest the "eighth wonder of the world," stating that "he who understands it, earns it; he who doesn't, pays it." While this quote is often repeated on finance blogs and Instagram captions, the profound mathematical truth behind it is frequently glossed over. Understanding compound interest isn't just about knowing a definition; it's about internalizing a force that is arguably the most powerful wealth-building tool available to the average person.</p>
+                  <p>At its core, compound interest is the cycle of earning "interest on your interest." It sounds simple, but the implications are staggering. In a simple interest environment, if you invest $100 at 10%, you earn $10 every year forever. Your money grows linearly: $110, $120, $130. In a compound interest environment, that growth is exponential. In the first year, you earn $10 (total $110). In the second year, you earn 10% on $110, which is $11 (total $121). In the third year, you earn $12.10. By year 30, that same 10% rate is generating massive annual returns on a principal base that has grown largely on its own momentum.</p>
+                </section>
+
+                <div class="bg-emerald-50 dark:bg-emerald-900/10 p-8 rounded-2xl border border-emerald-100 dark:border-emerald-800">
+                    <h3 class="text-2xl font-serif font-bold text-emerald-900 dark:text-emerald-100 mb-4">The "Penny Doubled" Analogy</h3>
+                    <p class="text-slate-700 dark:text-slate-300 mb-4">To truly grasp the explosive nature of geometric progression, consider this classic riddle: Would you rather have $1 million cash right now, or a single penny that doubles in value every day for 30 days?</p>
+                    <p class="text-slate-700 dark:text-slate-300 mb-4">Most people's intuition screams for the million dollars. A penny is worthless, right? Let's watch the math play out:</p>
+                    <ul class="list-disc pl-5 space-y-2 text-slate-700 dark:text-slate-300 mb-4">
+                        <li><strong>Day 1:</strong> $0.01</li>
+                        <li><strong>Day 5:</strong> $0.16 (Still unimpressive)</li>
+                        <li><strong>Day 10:</strong> $5.12 (You are regretting your choice)</li>
+                        <li><strong>Day 20:</strong> $5,242.88 (Getting better, but still far from a million)</li>
+                        <li><strong>Day 29:</strong> $2,684,354.56</li>
+                        <li><strong>Day 30:</strong> $5,368,709.12</li>
+                    </ul>
+                    <p class="text-slate-700 dark:text-slate-300 font-medium">By choosing the penny, you end up with over $5.3 million—five times more than the lump sum. The lesson? The magic happens at the <em>end</em>. This is why patience is the most difficult but necessary skill in investing. The first 10 years often feel like a grind, but the last 10 years are where generational wealth is created.</p>
+                </div>
+
+                <section>
+                    <h3 class="text-2xl font-serif font-bold text-slate-900 dark:text-slate-100 mb-4">The Three Levers of Wealth</h3>
+                    <p>When you strip away the noise of stock tickers, crypto charts, and economic forecasts, there are mathematically only three variables you can control in the wealth equation:</p>
+                    
+                    <div class="space-y-6 mt-6">
+                        <div class="border-l-4 border-slate-300 pl-6">
+                            <h4 class="font-bold text-slate-900 dark:text-white text-lg">1. Time (N)</h4>
+                            <p class="text-slate-600 dark:text-slate-400 mt-1">This is the most powerful lever. Due to the exponential nature of compounding, a dollar invested at age 20 is worth significantly more than a dollar invested at age 40. This is why "start early" is the most common piece of financial advice. It is not a cliché; it is a mathematical imperative. Even if you can only save $50 a month, starting 5 years earlier can result in tens of thousands of dollars more in retirement.</p>
+                        </div>
+                        <div class="border-l-4 border-slate-300 pl-6">
+                            <h4 class="font-bold text-slate-900 dark:text-white text-lg">2. Contributions (PMT)</h4>
+                            <p class="text-slate-600 dark:text-slate-400 mt-1">This is your savings rate. How much of your monthly income do you keep? While you cannot force the stock market to give you 10% returns every year, you <em>can</em> control your spending and saving habits. In the early stages of wealth building (the first $100k), your savings rate matters far more than your investment returns. Increasing your savings rate from 10% to 20% cuts your working career by years.</p>
+                        </div>
+                        <div class="border-l-4 border-slate-300 pl-6">
+                            <h4 class="font-bold text-slate-900 dark:text-white text-lg">3. Rate of Return (R)</h4>
+                            <p class="text-slate-600 dark:text-slate-400 mt-1">This is the "velocity" of your money. While you can't control the market, your asset allocation determines your long-term average. Keeping money in a savings account earning 0.5% guarantees you will lose wealth to inflation. Investing in a diversified portfolio of equities has historically returned ~10% nominally (7% inflation-adjusted). Managing fees is also critical here; a 2% fee on a mutual fund can erode 40% of your total wealth over a lifetime.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section>
+                    <h3 class="text-2xl font-serif font-bold text-slate-900 dark:text-slate-100 mb-4">The Tale of Saver Sam vs. Late Larry</h3>
+                    <p>To illustrate the cost of waiting, let's look at two hypothetical investors.</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4 mb-6">
+                        <div class="bg-blue-50 dark:bg-blue-900/10 p-6 rounded-xl border border-blue-100 dark:border-blue-800">
+                            <h4 class="font-bold text-blue-900 dark:text-blue-100 mb-2">Saver Sam</h4>
+                            <ul class="text-sm text-slate-700 dark:text-slate-300 space-y-1">
+                                <li>Starts investing at <strong>Age 25</strong>.</li>
+                                <li>Invests $500/month for <strong>10 years</strong>.</li>
+                                <li><strong>Stops</strong> contributing completely at Age 35.</li>
+                                <li>Total Invested: <strong>$60,000</strong>.</li>
+                            </ul>
+                        </div>
+                        <div class="bg-red-50 dark:bg-red-900/10 p-6 rounded-xl border border-red-100 dark:border-red-800">
+                            <h4 class="font-bold text-red-900 dark:text-red-100 mb-2">Late Larry</h4>
+                            <ul class="text-sm text-slate-700 dark:text-slate-300 space-y-1">
+                                <li>Starts investing at <strong>Age 35</strong>.</li>
+                                <li>Invests $500/month for <strong>30 years</strong> until age 65.</li>
+                                <li>Never stops contributing.</li>
+                                <li>Total Invested: <strong>$180,000</strong>.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <p><strong>The Result at Age 65 (assuming 8% return):</strong></p>
+                    <p>Despite investing <em>three times more money</em> ($180k vs $60k), Late Larry ends up with <strong>less money</strong> than Saver Sam. Sam's money had 10 extra years to compound, and that head start was insurmountable. This is the "Cost of Waiting." Every year you delay investing requires you to save exponentially more later to catch up.</p>
+                </section>
+
+                <section class="not-prose bg-slate-900 text-white p-8 rounded-2xl border border-slate-800">
+                    <h3 class="text-2xl font-serif font-bold text-white mb-4">The Rule of 72: Mental Math for Investors</h3>
+                    <p class="text-slate-300 mb-4">You don't need a complex calculator to estimate your growth. The "Rule of 72" is a simple shortcut to determine how long it takes for an investment to double at a fixed annual rate of interest.</p>
+                    <div class="p-4 bg-white/10 rounded-lg border border-white/20 mb-6">
+                        <code class="text-xl font-mono text-emerald-300">72 / Interest Rate = Years to Double</code>
+                    </div>
+                    <ul class="list-disc pl-6 space-y-3 text-slate-300">
+                        <li>At <strong>1%</strong> (High-Yield Savings), your money doubles in <strong>72 years</strong>. (You'll likely be dead).</li>
+                        <li>At <strong>7%</strong> (Stock Market Inflation-Adjusted Avg), your money doubles every <strong>10.2 years</strong>.</li>
+                        <li>At <strong>10%</strong> (S&P 500 Nominal Avg), your money doubles every <strong>7.2 years</strong>.</li>
+                        <li>At <strong>20%</strong> (Great Investor / Risky Assets), your money doubles every <strong>3.6 years</strong>.</li>
+                    </ul>
+                    <p class="mt-4 text-sm text-slate-400"><em>Note: This rule applies to debt too! Credit card debt at 24% doubles what you owe in just 3 years if left unchecked.</em></p>
+                </section>
+
+                <section>
+                    <h3 class="text-2xl font-serif font-bold text-slate-900 dark:text-slate-100 mb-4">The Invisible Enemies: Inflation and Taxes</h3>
+                    <p>While compound interest is the engine of wealth, there are two headwinds constantly pushing against you: Inflation and Taxes.</p>
+                    
+                    <h4 class="font-bold text-slate-900 dark:text-slate-100 mt-4 mb-2">1. Inflation: The Purchasing Power Erosion</h4>
+                    <p>A million dollars in 30 years will not buy what a million dollars buys today. Assuming 3% average inflation, $1,000,000 in 30 years will have the purchasing power of roughly $411,000 today. When using this calculator, it is often wise to subtract inflation from your expected return rate (e.g., use 7% instead of 10%) to see your growth in "today's dollars."</p>
+
+                    <h4 class="font-bold text-slate-900 dark:text-slate-100 mt-4 mb-2">2. Taxes: The Drag on Compounding</h4>
+                    <p>If you invest in a standard brokerage account, you pay taxes on dividends and interest every year, even if you reinvest them. This "tax drag" reduces your effective compounding rate. This is why vehicles like 401(k)s, IRAs, and HSAs are vital. They provide a tax shelter that allows your money to compound friction-free. Over 30 years, the difference between a tax-free account and a taxable account can be hundreds of thousands of dollars.</p>
+                </section>
+              </div>
+            `
+        }
+    ]
+  },
+  {
     id: "fire-suite",
     name: "The F.I.R.E. Suite",
     description:
@@ -596,6 +706,135 @@ export const CATEGORIES: Category[] = [
           </div>
         `
       },
+      {
+        id: "mortgage-calculator",
+        name: "Mortgage Payment Calculator",
+        description: "Calculate monthly payments including P&I, Taxes, Insurance, and HOA.",
+        href: "/real-estate/mortgage-calculator",
+        content: `
+          <div class="space-y-12">
+            <section>
+              <h2 class="text-3xl font-serif font-bold text-slate-900 dark:text-slate-100 mb-6">Demystifying the Mortgage: The Anatomy of a Monthly Payment</h2>
+              <p>Buying a home is the largest financial transaction most people will ever make. However, the "sticker price" of the home ($400,000, for example) tells you very little about your actual monthly obligation. Many first-time buyers are shocked to discover that their monthly check to the bank is 30% to 50% higher than the number they saw on a simple "Principal and Interest" calculator.</p>
+              <p>To accurately budget for a home, you must understand the four distinct components that make up a mortgage payment, collectively known by the acronym <strong>PITI</strong>: Principal, Interest, Taxes, and Insurance. Additionally, modern homeowners often face two other significant costs: PMI and HOA fees.</p>
+            </section>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-slate-50 dark:bg-slate-900/50 p-8 rounded-2xl border border-slate-200 dark:border-slate-800">
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-slate-100 mb-3">The PITI Breakdown</h3>
+                    <ul class="space-y-4 text-sm text-slate-700 dark:text-slate-300">
+                        <li>
+                            <strong>Principal:</strong> The portion of your payment that actually pays down the loan balance. In the early years of a 30-year mortgage, this amount is depressingly small. It is not uncommon for only $200 of a $2,000 payment to go toward principal in Year 1.
+                        </li>
+                        <li>
+                            <strong>Interest:</strong> The profit the bank makes for lending you the money. Because interest is calculated based on the outstanding balance, you pay the most interest at the start of the loan. This is "front-loaded" profit for the bank.
+                        </li>
+                        <li>
+                            <strong>Taxes:</strong> Property taxes are levied by your local municipality to fund schools, roads, and services. These vary wildly by location (e.g., 0.28% in Hawaii vs. 2.49% in New Jersey) and can add hundreds or thousands of dollars to your monthly bill.
+                        </li>
+                        <li>
+                            <strong>Insurance:</strong> Homeowners insurance protects the asset against fire, theft, and disasters. Lenders require this to protect their collateral. Like taxes, this is often bundled into your payment via an escrow account.
+                        </li>
+                    </ul>
+                </div>
+                <div class="bg-emerald-50 dark:bg-emerald-900/10 p-8 rounded-2xl border border-emerald-100 dark:border-emerald-800">
+                    <h3 class="text-xl font-bold text-emerald-900 dark:text-emerald-100 mb-3">The "Hidden" Costs: PMI & HOA</h3>
+                    <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed mb-4">
+                        If PITI wasn't enough, two other acronyms can wreck your budget:
+                    </p>
+                    <div class="space-y-4">
+                        <div>
+                            <h4 class="font-bold text-emerald-800 dark:text-emerald-300 text-sm">PMI (Private Mortgage Insurance)</h4>
+                            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">If you put down less than 20% of the home's value, lenders consider you "risky." They charge PMI—an insurance policy that protects <em>them</em> if you default. It costs <em>you</em> money (0.5% - 1.5% of the loan amount annually) but gives you zero benefit. Once you reach 20% equity, you can request to have this removed.</p>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-emerald-800 dark:text-emerald-300 text-sm">HOA (Homeowners Association) Fees</h4>
+                            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">If you buy a condo, townhouse, or home in a planned community, you will pay mandatory HOA dues. These range from $50/mo to over $1,000/mo in luxury buildings. Unlike taxes and insurance, HOA fees are almost never included in the mortgage payment; you pay them separately directly to the association.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <section>
+              <h3 class="text-2xl font-serif font-bold text-slate-900 dark:text-slate-100 mb-4">The Great Debate: 30-Year vs. 15-Year Mortgage</h3>
+              <p>Choosing your loan term is a strategic decision that balances monthly cash flow against total interest paid. Let's compare a <strong>$400,000 loan at 6.5% interest</strong>.</p>
+              
+              <div class="overflow-x-auto mt-6 mb-6">
+                  <table class="w-full text-sm text-left border-collapse">
+                      <thead class="text-xs text-slate-500 uppercase bg-slate-50 dark:bg-slate-800">
+                          <tr>
+                              <th class="px-6 py-3 border-b dark:border-slate-700">Loan Term</th>
+                              <th class="px-6 py-3 border-b dark:border-slate-700">Monthly P&I</th>
+                              <th class="px-6 py-3 border-b dark:border-slate-700">Total Interest Paid</th>
+                              <th class="px-6 py-3 border-b dark:border-slate-700">Total Cost</th>
+                          </tr>
+                      </thead>
+                      <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                          <tr class="bg-white dark:bg-slate-900">
+                              <td class="px-6 py-4 font-bold text-slate-900 dark:text-white">30-Year Fixed</td>
+                              <td class="px-6 py-4">$2,528</td>
+                              <td class="px-6 py-4 text-red-600 font-bold">$510,192</td>
+                              <td class="px-6 py-4">$910,192</td>
+                          </tr>
+                          <tr class="bg-emerald-50 dark:bg-emerald-900/10">
+                              <td class="px-6 py-4 font-bold text-emerald-900 dark:text-emerald-100">15-Year Fixed</td>
+                              <td class="px-6 py-4">$3,484</td>
+                              <td class="px-6 py-4 text-emerald-600 font-bold">$227,156</td>
+                              <td class="px-6 py-4">$627,156</td>
+                          </tr>
+                      </tbody>
+                  </table>
+              </div>
+              <p class="text-slate-700 dark:text-slate-300 text-sm">
+                  <strong>The Trade-off:</strong> The 15-year mortgage saves you a staggering <strong>$283,000</strong> in interest. However, it requires a monthly payment that is roughly <strong>$956 higher</strong>.
+                  <br/><br/>
+                  Many financial advisors recommend taking the 30-year mortgage to lock in the lower mandatory payment (for safety/flexibility) and then voluntarily paying extra each month as if it were a 15-year loan. This gives you the interest savings of the 15-year term without the risk of foreclosure if you have a bad month.
+              </p>
+            </section>
+
+            <section>
+              <h3 class="text-2xl font-serif font-bold text-slate-900 dark:text-slate-100 mb-4">Understanding Amortization</h3>
+              <p>Amortization is the process of spreading out a loan into a series of fixed payments. While your total payment ($2,528) stays the same for 30 years, the <em>composition</em> of that payment changes drastically.</p>
+              <ul class="list-disc pl-5 space-y-2 text-slate-700 dark:text-slate-300 mt-4">
+                  <li><strong>Year 1:</strong> You are mostly paying interest. You build very little equity.</li>
+                  <li><strong>Year 15:</strong> The "tipping point." You start paying more principal than interest.</li>
+                  <li><strong>Year 25-30:</strong> You are mostly paying principal. The interest portion is tiny.</li>
+              </ul>
+              <p class="mt-4 text-slate-700 dark:text-slate-300">This structure protects the bank. If you sell the house after 5 years (which is common), you have paid the bank tens of thousands in interest but have barely dented the loan balance.</p>
+            </section>
+
+            <section class="bg-white dark:bg-slate-900 p-8 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+              <h3 class="text-2xl font-serif font-bold text-slate-900 dark:text-slate-100 mb-4">The Magic of Extra Payments</h3>
+              <p class="text-slate-600 dark:text-slate-400 mb-4">Because interest is calculated on the remaining balance, every extra dollar you pay toward <strong>principal</strong> reduces the interest you owe for <em>every subsequent month</em> of the loan.</p>
+              
+              <h4 class="font-bold text-emerald-700 dark:text-emerald-400 mb-2">Strategy: One Extra Payment Per Year</h4>
+              <p class="text-sm text-slate-600 dark:text-slate-400">
+                  By making just one extra mortgage payment per year (or dividing your monthly payment by 12 and adding that amount to every check), you can shave roughly <strong>4 to 5 years</strong> off a 30-year mortgage and save tens of thousands in interest.
+              </p>
+              <p class="text-sm text-slate-600 dark:text-slate-400 mt-4">
+                  <strong>Warning:</strong> When making an extra payment, you must explicitly mark it as "Principal Only." Otherwise, some lenders will treat it as a "pre-payment" of next month's interest, which gives you zero financial benefit.
+              </p>
+            </section>
+
+            <section>
+              <h3 class="text-2xl font-serif font-bold text-slate-900 dark:text-slate-100 mb-4">Points, Closing Costs, and APR</h3>
+              <p>When shopping for a mortgage, don't just look at the interest rate. Look at the <strong>APR (Annual Percentage Rate)</strong>.</p>
+              <p>The APR includes the interest rate <em>plus</em> the fees and costs to get the loan (Closing Costs and Points).
+              </p>
+              <ul class="list-disc pl-6 space-y-3 mt-4 text-slate-700 dark:text-slate-300">
+                  <li><strong>Discount Points:</strong> You can pay an upfront fee (usually 1% of the loan amount) to lower your interest rate by ~0.25%. This is called "buying down the rate." It makes sense if you plan to stay in the home for 7+ years. If you sell in 3 years, you wasted money upfront to save pennies monthly.</li>
+                  <li><strong>Closing Costs:</strong> Appraisal fees, title insurance, origination fees, and recording fees. These typically run 2% to 5% of the purchase price. You need cash on hand for this <em>in addition</em> to your down payment.</li>
+              </ul>
+            </section>
+
+            <section class="not-prose bg-slate-900 text-white p-8 rounded-2xl border border-slate-800">
+              <h3 class="text-2xl font-serif font-bold text-white mb-4">How Much House Can You Afford?</h3>
+              <p class="text-slate-300 mb-4">Lenders use the <strong>Debt-to-Income Ratio (DTI)</strong> to decide how much to lend you. They typically want your total debt payments (mortgage + car + student loans + credit cards) to be no more than <strong>43%</strong> of your gross monthly income.</p>
+              <p class="text-slate-300 mb-0">However, just because a bank <em>will</em> lend you $500,000 doesn't mean you <em>should</em> borrow it. The bank doesn't care if you can afford daycare, vacations, or retirement savings. A safer rule of thumb is the <strong>28% Rule</strong>: Keep your mortgage payment (PITI) under 28% of your gross income to ensure you are not "house poor."</p>
+            </section>
+          </div>
+        `
+      },
     ],
   },
   {
@@ -1026,6 +1265,109 @@ export const CATEGORIES: Category[] = [
           </div>
         `
       },
+      {
+        id: "startup-runway",
+        name: "Startup Runway & Burn Calculator",
+        description: "Calculate your 'Death Date' and Ramen Profitability timeline.",
+        href: "/b2b-marketing/startup-runway",
+        content: `
+          <div class="space-y-12">
+            <section>
+              <h2 class="text-3xl font-serif font-bold text-slate-900 dark:text-slate-100 mb-6">Survival is the Only Metric: Mastering Burn Rate</h2>
+              <p>In the high-stakes world of startups, "Cash is Oxygen." You can have the best product, the smartest team, and the biggest market, but if your bank account hits $0.00, the company dies. This "Death Date" (or Zero Cash Date) is the single most important deadline for any founder.</p>
+              <p>This calculator is more than just a countdown timer; it is a tool for <strong>scenario planning</strong>. It helps you answer the existential questions: "Are we growing fast enough to raise our next round?" "Do we need to lay off staff to survive?" "Can we afford that new marketing campaign?" Understanding the mechanics of your Burn Rate is the difference between a successful exit and a post-mortem blog post.</p>
+            </section>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-red-50 dark:bg-red-900/10 p-8 rounded-2xl border border-red-100 dark:border-red-800">
+                    <h3 class="text-xl font-bold text-red-900 dark:text-red-100 mb-3">Gross Burn vs. Net Burn</h3>
+                    <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed mb-4">
+                        Founders often confuse these two, leading to dangerous miscalculations.
+                    </p>
+                    <ul class="space-y-3 text-sm text-slate-700 dark:text-slate-300">
+                        <li><strong>Gross Burn:</strong> The total amount of cash leaving your bank account each month. Salaries, rent, server costs, ads, software. If you spend $50k/mo, your Gross Burn is $50k.</li>
+                        <li><strong>Net Burn:</strong> Gross Burn <em>minus</em> Revenue. This is the cash you are actually losing. If you spend $50k but make $20k, your Net Burn is $30k.</li>
+                    </ul>
+                    <p class="text-sm text-red-800 dark:text-red-300 mt-4 font-bold">Your Runway is calculated using Net Burn: Cash in Bank / Net Burn.</p>
+                </div>
+                <div class="bg-emerald-50 dark:bg-emerald-900/10 p-8 rounded-2xl border border-emerald-100 dark:border-emerald-800">
+                    <h3 class="text-xl font-bold text-emerald-900 dark:text-emerald-100 mb-3">Default Alive vs. Default Dead</h3>
+                    <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed mb-4">
+                        A critical concept popularized by Paul Graham of Y Combinator.
+                    </p>
+                    <ul class="space-y-3 text-sm text-slate-700 dark:text-slate-300">
+                        <li><strong>Default Dead:</strong> Assuming your expenses stay constant and your revenue growth follows its current trajectory, you will run out of money <em>before</em> you reach profitability. You are dependent on investors to save you.</li>
+                        <li><strong>Default Alive:</strong> You will reach profitability with the cash currently in the bank. You control your own destiny. You can choose to raise money to grow faster, but you don't <em>have</em> to.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <section>
+              <h3 class="text-2xl font-serif font-bold text-slate-900 dark:text-slate-100 mb-4">The "Valley of Death"</h3>
+              <p>The most dangerous period for a startup is the gap between the Seed Round and the Series A. In the Seed phase, you are selling a vision. Investors give you money based on your team and the "dream."</p>
+              <p>By Series A, the dream is no longer enough. You need <strong>metrics</strong>. You need to prove "Product-Market Fit." If you burn through your Seed money before proving these metrics, you fall into the Valley of Death. No one will invest, and you have no revenue to sustain operations.</p>
+              <div class="p-6 bg-slate-100 dark:bg-slate-800 rounded-xl mt-4">
+                  <h4 class="font-bold text-slate-900 dark:text-white mb-2">Fundraising Milestones (General Rules of Thumb)</h4>
+                  <ul class="list-disc pl-5 space-y-2 text-sm text-slate-700 dark:text-slate-300">
+                      <li><strong>Seed:</strong> Minimal revenue. Great team. Prototype built. Runway: 12-18 months.</li>
+                      <li><strong>Series A:</strong> $1M - $3M Annual Recurring Revenue (ARR). Growing 2-3x year-over-year. Proven unit economics. Runway: 18-24 months.</li>
+                      <li><strong>Series B:</strong> $5M+ ARR. Growing into new markets. Hiring executives.</li>
+                  </ul>
+              </div>
+            </section>
+
+            <section>
+              <h3 class="text-2xl font-serif font-bold text-slate-900 dark:text-slate-100 mb-4">The "Ramen Profitable" Milestone</h3>
+              <p>For bootstrapped companies (those not taking VC money), this is the Holy Grail. "Ramen Profitable" means your startup generates just enough net profit to pay for the founders' basic living expenses—literally, rent and ramen noodles.</p>
+              <p>Once you hit this milestone, your runway becomes <strong>infinite</strong>. You can no longer be killed by running out of cash. This shifts the leverage entirely to you. You can take your time to build the product right, without the artificial pressure of a VC clock ticking down.</p>
+            </section>
+
+            <section class="bg-white dark:bg-slate-900 p-8 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+              <h3 class="text-2xl font-serif font-bold text-slate-900 dark:text-slate-100 mb-4">Unit Economics: The Heartbeat of Sustainability</h3>
+              <p class="text-slate-600 dark:text-slate-400 mb-4">You cannot fix a negative unit economic business with volume. As the saying goes, "We lose money on every sale, but we make it up in volume" is a joke, not a strategy.</p>
+              
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                  <div>
+                      <h4 class="font-bold text-slate-900 dark:text-white">LTV (Lifetime Value)</h4>
+                      <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">How much profit do you make from a single customer over their entire relationship with you? This must include Gross Margin (Revenue - Cost of Goods Sold).</p>
+                  </div>
+                  <div>
+                      <h4 class="font-bold text-slate-900 dark:text-white">CAC (Customer Acquisition Cost)</h4>
+                      <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">How much did you spend in sales and marketing to get that customer?</p>
+                  </div>
+              </div>
+              <div class="mt-4 p-4 bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-100 dark:border-emerald-800 rounded-lg">
+                  <p class="text-emerald-800 dark:text-emerald-300 text-sm font-bold">
+                      The Rule: LTV must be > 3x CAC. If your LTV is $100 and your CAC is $50 (2x), you will burn too much cash growing. If LTV is $300 and CAC is $50 (6x), you are a money-printing machine.
+                  </p>
+              </div>
+            </section>
+
+            <section>
+              <h3 class="text-2xl font-serif font-bold text-slate-900 dark:text-slate-100 mb-4">Strategies to Extend Runway</h3>
+              <p>If the calculator shows you have 4 months of cash left, you are in a "Code Red" emergency. You have three levers to pull:</p>
+              <ol class="list-decimal pl-6 space-y-4 mt-4 text-slate-700 dark:text-slate-300">
+                  <li><strong>Increase Revenue:</strong> Hard to do quickly. Usually involves closing outstanding deals, offering annual prepayment discounts (getting cash upfront), or raising prices on existing customers.</li>
+                  <li><strong>Raise Capital:</strong> Takes 3-6 months. If you only have 4 months left, you are negotiating from a position of weakness. Investors smell desperation and will offer terrible terms (or pass entirely).</li>
+                  <li><strong>Cut Costs:</strong> The only lever you control 100%. This is painful but necessary.</li>
+              </ol>
+              
+              <div class="mt-6 border-l-4 border-slate-300 pl-6">
+                  <h4 class="font-bold text-slate-900 dark:text-white text-lg">The "Zero-Based Budgeting" Exercise</h4>
+                  <p class="text-slate-600 dark:text-slate-400 mt-1">Assume your budget is $0. Then, add back only the expenses that are absolutely vital to keeping the lights on and the product running.
+                  <br/><br/>
+                  Do you really need that $2,000/mo PR agency? The $500/mo SaaS tool no one logs into? The fancy office snacks? In survival mode, everything is on the chopping block.</p>
+              </div>
+            </section>
+
+            <section class="not-prose bg-slate-900 text-white p-8 rounded-2xl border border-slate-800">
+              <h3 class="text-2xl font-serif font-bold text-white mb-4">The Pivot Scenario</h3>
+              <p class="text-slate-300 mb-4">Sometimes, you realize the current product isn't working. You need to "pivot" to a new idea. A pivot is essentially restarting the company.</p>
+              <p class="text-slate-300 mb-0">To execute a successful pivot, you need at least <strong>6 to 9 months</strong> of runway. You need time to build the new MVP, launch it, and get feedback. If you wait until you have 2 months of cash left to pivot, you will run out of time before you can prove the new idea works.</p>
+            </section>
+          </div>
+        `
+      }
     ],
   },
   {
@@ -1436,6 +1778,89 @@ export const CATEGORIES: Category[] = [
           </div>
         `,
       },
+      {
+        id: "hsa-vs-traditional",
+        name: "HSA vs. Traditional Health Plan",
+        description: "Compare HDHP with HSA against PPO plans. Calculate the 'Triple Tax Advantage'.",
+        href: "/tax-compliance/hsa-vs-traditional",
+        content: `
+          <div class="space-y-12">
+            <section>
+              <h2 class="text-3xl font-serif font-bold text-slate-900 dark:text-slate-100 mb-6">The Triple Tax Advantage: Why Smart Money Loves the HSA</h2>
+              <p>Every year during Open Enrollment, employees across the country face a confusing choice: Stick with the familiar, low-deductible Traditional PPO plan, or switch to the scary-sounding "High Deductible Health Plan" (HDHP) to unlock a Health Savings Account (HSA).</p>
+              <p>For most people, the decision is driven by fear of medical bills. They see a $3,000 deductible and panic. However, financial optimizers know that the HSA is not just a savings account for doctor visits—it is arguably the most powerful investment vehicle in the entire United States tax code, surpassing even the 401(k) and Roth IRA.</p>
+            </section>
+
+            <div class="bg-emerald-50 dark:bg-emerald-900/10 p-8 rounded-2xl border border-emerald-100 dark:border-emerald-800">
+                <h3 class="text-2xl font-serif font-bold text-emerald-900 dark:text-emerald-100 mb-4">The Triple Tax Threat</h3>
+                <p class="text-slate-700 dark:text-slate-300 mb-4">No other account offers all three of these tax breaks simultaneously:</p>
+                <ul class="list-decimal pl-5 space-y-3 text-slate-700 dark:text-slate-300">
+                    <li><strong>Tax-Free Contributions:</strong> Money goes in pre-tax, lowering your taxable income today. This operates exactly like a Traditional 401(k). If you are in the 24% tax bracket, putting $1,000 in an HSA saves you $240 in taxes immediately.</li>
+                    <li><strong>Tax-Free Growth:</strong> Once the money is in the account, you can <em>invest</em> it in mutual funds, ETFs, or stocks. The growth, dividends, and capital gains are never taxed. This operates exactly like a Roth IRA.</li>
+                    <li><strong>Tax-Free Withdrawals:</strong> If you use the money for qualified medical expenses (doctor visits, prescriptions, dentist, contacts, LASIK), you pay zero tax on the withdrawal.</li>
+                </ul>
+                <p class="mt-4 font-bold text-emerald-800 dark:text-emerald-300 text-lg">In (Pre-Tax) -> Grow (No Tax) -> Out (No Tax).</p>
+            </div>
+
+            <section>
+              <h3 class="text-2xl font-serif font-bold text-slate-900 dark:text-slate-100 mb-4">The "Stealth IRA" Strategy</h3>
+              <p>Most people treat the HSA as a "pass-through" account: put money in, get sick, take money out. This is a mistake. The secret strategy of the wealthy is to treat the HSA as a <strong>long-term retirement account</strong>.</p>
+              
+              <div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 mt-4">
+                  <h4 class="font-bold text-slate-900 dark:text-white mb-2">How It Works:</h4>
+                  <ol class="list-decimal pl-5 space-y-2 text-sm text-slate-700 dark:text-slate-300">
+                      <li>Max out your HSA contribution every year (e.g., $4,150 for individuals in 2024).</li>
+                      <li><strong>Do NOT touch the money</strong> for current medical bills. Pay for your flu shots and fillings out of pocket using your normal cash flow.</li>
+                      <li>Invest the HSA balance in a low-cost S&P 500 index fund.</li>
+                      <li>Let it compound for 20, 30, or 40 years.</li>
+                  </ol>
+                  <p class="text-sm text-slate-600 dark:text-slate-400 mt-4">
+                      By age 65, that account could grow to hundreds of thousands of dollars tax-free. At age 65, the penalty for non-medical withdrawals disappears. You can withdraw the money for <em>any reason</em> just like a Traditional IRA (you pay income tax). But unlike an IRA, you still have the option to withdraw tax-free for medical costs (which will be your biggest expense in retirement).
+                  </p>
+              </div>
+            </section>
+
+            <section>
+              <h3 class="text-2xl font-serif font-bold text-slate-900 dark:text-slate-100 mb-4">The "Shoebox Strategy"</h3>
+              <p>There is a unique loophole in HSA rules: <strong>There is no time limit on reimbursement.</strong></p>
+              <p>You can incur a medical expense in 2024, pay for it out of pocket, save the receipt, and then reimburse yourself from your HSA in the year 2054. The reimbursement is still tax-free.</p>
+              <p>This allows your money to stay invested and growing for decades. When you eventually retire and need cash, you can "cash in" your stack of receipts from 30 years ago to pull money out of the HSA tax-free to buy a boat or travel the world. You are essentially reimbursing yourself for decades of past medical care.</p>
+              <p class="text-xs text-slate-500 italic mt-2">Note: You must keep digital copies of all receipts to prove to the IRS that the expenses were qualified.</p>
+            </section>
+
+            <section>
+              <h3 class="text-2xl font-serif font-bold text-slate-900 dark:text-slate-100 mb-4">HSA vs. FSA: Know the Difference</h3>
+              <p>Do not confuse the HSA with the FSA (Flexible Spending Account). They sound similar but are radically different.</p>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
+                  <div class="p-4 bg-red-50 dark:bg-red-900/10 rounded-xl border border-red-100 dark:border-red-800">
+                      <h4 class="font-bold text-red-900 dark:text-red-100">FSA (Flexible Spending)</h4>
+                      <p class="text-sm text-slate-700 dark:text-slate-300 mt-2"><strong>"Use It or Lose It."</strong> If you don't spend the money by December 31st, the company keeps it. You cannot invest it. It is strictly a short-term spending tool.</p>
+                  </div>
+                  <div class="p-4 bg-emerald-50 dark:bg-emerald-900/10 rounded-xl border border-emerald-100 dark:border-emerald-800">
+                      <h4 class="font-bold text-emerald-900 dark:text-emerald-100">HSA (Health Savings)</h4>
+                      <p class="text-sm text-slate-700 dark:text-slate-300 mt-2"><strong>"Forever Asset."</strong> The money is yours forever. It rolls over year to year. It moves with you if you change jobs. It is inheritable by your spouse.</p>
+                  </div>
+              </div>
+            </section>
+
+            <section>
+              <h3 class="text-2xl font-serif font-bold text-slate-900 dark:text-slate-100 mb-4">When to Choose Traditional PPO?</h3>
+              <p>Despite the HSA's brilliance, the HDHP isn't for everyone. The math favors the Traditional PPO in specific "High Utilization" scenarios.</p>
+              <ul class="list-disc pl-6 space-y-3 mt-4 text-slate-700 dark:text-slate-300">
+                  <li><strong>Chronic Conditions:</strong> If you have diabetes, autoimmune disorders, or other conditions requiring expensive monthly prescriptions and specialist visits, you will blow through the deductible immediately every year. The lower copays of a PPO often win here.</li>
+                  <li><strong>Planned Major Events:</strong> If you are planning to have a baby or get knee surgery next year, compare the "Out of Pocket Maximum" of both plans. Sometimes the PPO limits your total risk better.</li>
+                  <li><strong>Cash Flow Constraints:</strong> If you have $0 in savings, an HDHP is dangerous. If you break your leg and get a $3,000 bill, you might be forced into credit card debt. The PPO pays more upfront, smoothing out your cash flow.</li>
+              </ul>
+            </section>
+
+            <section class="not-prose bg-slate-900 text-white p-8 rounded-2xl border border-slate-800">
+              <h3 class="text-2xl font-serif font-bold text-white mb-4">Don't Forget the Employer Contribution</h3>
+              <p class="text-slate-300 mb-4">Many employers will literally pay you to take the HDHP. Because HDHP premiums are cheaper for the company, they often share the savings by depositing <strong>$500 to $1,000</strong> directly into your HSA every year.</p>
+              <p class="text-slate-300 mb-0">This is free money. When comparing premiums, always subtract this employer seed money from the annual cost of the HDHP. This often tilts the math in favor of the HSA even for moderate medical users.</p>
+            </section>
+          </div>
+        `
+      }
     ],
   },
   {
