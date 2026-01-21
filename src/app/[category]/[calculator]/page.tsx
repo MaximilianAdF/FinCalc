@@ -15,6 +15,10 @@ import { MarketingRoasCalculator } from "@/components/calculators/MarketingRoasC
 import { SaasRoiCalculator } from "@/components/calculators/SaasRoiCalculator";
 import { GigHourlyWageCalculator } from "@/components/calculators/GigHourlyWageCalculator";
 import { BrrrrCalculator } from "@/components/calculators/BrrrrCalculator";
+import { CashOnCashCalculator } from "@/components/calculators/CashOnCashCalculator";
+import { CapRateCalculator } from "@/components/calculators/CapRateCalculator";
+import { BaristaFlamingoCalculator } from "@/components/calculators/BaristaFlamingoFireCalculator";
+import { CoastFireCalculator } from "@/components/calculators/CoastFireCalculator";
 
 // Map of calculator IDs to components
 const CALCULATOR_COMPONENTS: Record<string, React.ComponentType> = {
@@ -31,6 +35,10 @@ const CALCULATOR_COMPONENTS: Record<string, React.ComponentType> = {
   "saas-roi": SaasRoiCalculator,
   "true-hourly-wage": GigHourlyWageCalculator,
   "brrrr-strategy": BrrrrCalculator,
+  "cash-on-cash": CashOnCashCalculator,
+  "cap-rate": CapRateCalculator,
+  "barista-flamingo-fire": BaristaFlamingoCalculator,
+  "coast-fire": CoastFireCalculator,
 };
 
 type Props = {
@@ -75,19 +83,45 @@ export default async function CalculatorPage({ params }: Props) {
 
   const Component = CALCULATOR_COMPONENTS[calculatorId];
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": calculator.name,
-    "description": calculator.description,
-    "applicationCategory": "FinanceApplication",
-    "operatingSystem": "Web Browser",
-    "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": calculator.name,
+      "description": calculator.description,
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web Browser",
+      "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+      }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://simplefinancecalc.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": category.name,
+          "item": `https://simplefinancecalc.com/${category.id}`
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": calculator.name,
+          "item": `https://simplefinancecalc.com/${category.id}/${calculator.id}`
+        }
+      ]
     }
-  };
+  ];
 
   return (
     <div className="container mx-auto px-4 py-12 lg:py-16">
@@ -159,6 +193,30 @@ export default async function CalculatorPage({ params }: Props) {
                         <div dangerouslySetInnerHTML={{ __html: calculator.content }} />
                     </article>
                 )}
+
+                {/* Related Calculators */}
+                <div className="pt-8 border-t border-slate-200 dark:border-slate-800">
+                    <h3 className="text-2xl font-serif font-bold text-slate-900 dark:text-slate-100 mb-6">More in {category.name}</h3>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        {category.calculators
+                            .filter(c => c.id !== calculator.id)
+                            .slice(0, 4)
+                            .map((relatedCalc) => (
+                            <Link 
+                                key={relatedCalc.id} 
+                                href={relatedCalc.href}
+                                className="group p-4 rounded-xl border border-slate-200 bg-white hover:border-emerald-300 hover:shadow-md transition-all dark:border-slate-800 dark:bg-slate-900/50 dark:hover:border-emerald-700"
+                            >
+                                <h4 className="font-bold text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors mb-1">
+                                    {relatedCalc.name}
+                                </h4>
+                                <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-2">
+                                    {relatedCalc.description}
+                                </p>
+                            </Link>
+                        ))}
+                    </div>
+                </div>
           </div>
 
           {/* Sidebar Area */}

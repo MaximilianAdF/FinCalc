@@ -1,5 +1,6 @@
 import { MetadataRoute } from 'next';
 import { CATEGORIES } from '@/lib/constants';
+import { BLOG_POSTS } from '@/lib/blog';
 
 const BASE_URL = 'https://simplefinancecalc.com'; // Replace with your actual domain
 
@@ -16,6 +17,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 0.8,
+    },
+    {
+      url: `${BASE_URL}/blog`,
+      lastModified: new Date(),
+      changeFrequency: 'daily',
+      priority: 0.9,
     },
     {
       url: `${BASE_URL}/calculators`,
@@ -60,6 +67,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
         changeFrequency: 'weekly',
         priority: 0.9,
       });
+    });
+  });
+
+  // Add Blog Posts
+  BLOG_POSTS.forEach((post) => {
+    routes.push({
+      url: `${BASE_URL}/blog/${post.slug}`,
+      lastModified: new Date(post.date),
+      changeFrequency: 'monthly',
+      priority: 0.8,
     });
   });
 

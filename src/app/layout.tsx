@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Libre_Baskerville, Inter } from "next/font/google";
+import { Analytics } from "@vercel/analytics/react";
 import "./globals.css";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
@@ -18,11 +19,54 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Simple Finance Calc - Free Financial Calculators",
-  description: "Simple, free, and accurate financial calculators for mortgage, retirement, investment, tax, and more.",
+  metadataBase: new URL('https://simplefinancecalc.com'), // Replace with actual domain
+  title: {
+    default: "Simple Finance Calc - Free Financial Calculators",
+    template: "%s | Simple Finance Calc",
+  },
+  description: "Simple, free, and accurate financial calculators for mortgage, retirement, investment, tax, and more. 2026 Regulatory Standards Updated.",
+  keywords: ["financial calculator", "finance tools", "mortgage calculator", "investment calculator", "tax calculator", "retirement planning", "FIRE calculator", "crypto tax"],
+  authors: [{ name: "Simple Finance Calc Team" }],
+  creator: "Simple Finance Calc",
   icons: {
     icon: "/favicon.png",
     apple: "/favicon.png",
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: "https://simplefinancecalc.com",
+    siteName: "Simple Finance Calc",
+    title: "Simple Finance Calc - Free Financial Calculators",
+    description: "Professional-grade financial engines for F.I.R.E. planning, Gig Economy analytics, and B2B forecasting.",
+    images: [
+      {
+        url: "/og-image.jpg", // Needs to be created or assumed
+        width: 1200,
+        height: 630,
+        alt: "Simple Finance Calc Dashboard",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Simple Finance Calc - Free Financial Calculators",
+    description: "Professional-grade financial engines for F.I.R.E. planning, Gig Economy analytics, and B2B forecasting.",
+    images: ["/og-image.jpg"],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
+  },
+  verification: {
+    google: "4bSHleymRXzcDoNUz-Be5EMiOY6u-Nte3lPpglwxkc8",
   },
 };
 
@@ -41,6 +85,7 @@ export default function RootLayout({
           {children}
         </main>
         <Footer />
+        <Analytics />
       </body>
     </html>
   );

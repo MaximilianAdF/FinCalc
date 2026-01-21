@@ -9,8 +9,27 @@ export default function Home() {
   const TrueHourlyIcon = CalculatorIcons["true-hourly-wage"];
   const CryptoTaxIcon = CalculatorIcons["crypto-tax"];
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Simple Finance Calc",
+    "url": "https://simplefinancecalc.com",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "https://simplefinancecalc.com/search?q={search_term_string}"
+      },
+      "query-input": "required name=search_term_string"
+    }
+  };
+
   return (
     <div className="pb-24">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       {/* Hero Section */}
       <section className="relative py-24 lg:py-32 overflow-hidden border-b border-slate-200 dark:border-slate-800">
         <HeroBackground />

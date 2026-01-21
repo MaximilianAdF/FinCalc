@@ -38,8 +38,28 @@ export default async function CategoryPage({ params }: Props) {
 
   const Icon = CategoryIcons[category.id];
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [{
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://simplefinancecalc.com"
+    },{
+      "@type": "ListItem",
+      "position": 2,
+      "name": category.name,
+      "item": `https://simplefinancecalc.com/${category.id}`
+    }]
+  };
+
   return (
     <div className="container mx-auto px-4 py-16 lg:py-20">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
           {/* Main Content */}
           <div className="lg:col-span-2 space-y-12">

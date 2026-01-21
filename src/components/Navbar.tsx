@@ -2,33 +2,24 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
-import { useState, useRef, useEffect } from 'react';
+import { useState } from 'react';
 import { usePathname } from 'next/navigation';
+import { Menu, X, History, ChevronDown } from 'lucide-react';
 import { CATEGORIES } from '@/lib/constants';
-import { CategoryIcons, CalculatorIcons } from '@/lib/icons';
-import { ChevronDown, ArrowRight, X, Menu, Search } from 'lucide-react';
+import { CategoryIcons } from '@/lib/icons';
+
+const NAVIGATION_ITEMS = [
+  { name: "About", href: "/about" },
+  { name: "Blog", href: "/blog" },
+];
 
 export function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const [isSubscribeOpen, setIsSubscribeOpen] = useState(false);
   const [email, setEmail] = useState("");
   const [subscribeStatus, setSubscribeStatus] = useState<"idle" | "loading" | "success">("idle");
-  const dropdownRef = useRef<HTMLDivElement>(null);
+  const [hoveredCalc, setHoveredCalc] = useState(false);
   const pathname = usePathname();
-
-  // Close dropdown when clicking outside
-  useEffect(() => {
-    function handleClickOutside(event: MouseEvent) {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
-        setActiveDropdown(null);
-      }
-    }
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => {
-      document.removeEventListener("mousedown", handleClickOutside);
-    };
-  }, []);
 
   const handleSubscribe = (e: React.FormEvent) => {
     e.preventDefault();
@@ -69,77 +60,82 @@ export function Navbar() {
             </Link>
 
             {/* Desktop Navigation */}
-            <div className="hidden md:flex md:gap-8 items-center">
-              {/* Calculators Dropdown Trigger */}
-              <div className="relative group" ref={dropdownRef}>
-                <button 
-                    className={`flex items-center gap-1.5 text-sm font-semibold transition-colors py-2 ${
-                        pathname.startsWith('/calculators') || CATEGORIES.some(c => pathname.startsWith('/' + c.id)) 
-                        ? "text-emerald-600 dark:text-emerald-400" 
-                        : "text-slate-600 hover:text-emerald-700 dark:text-slate-400 dark:hover:text-emerald-400"
-                    }`}
-                    onMouseEnter={() => setActiveDropdown("calculators")}
-                    onClick={() => setActiveDropdown(activeDropdown === "calculators" ? null : "calculators")}
+            <div className="hidden md:flex md:gap-8 items-center h-full">
+              {/* Calculators Dropdown */}
+              <div 
+                className="relative h-full flex items-center"
+                onMouseEnter={() => setHoveredCalc(true)}
+                onMouseLeave={() => setHoveredCalc(false)}
+              >
+                <Link
+                  href="/calculators"
+                  className={`text-sm font-semibold transition-colors flex items-center gap-1 ${
+                    pathname.startsWith("/calculators") || pathname.startsWith("/fire-suite") || pathname.startsWith("/real-estate") || pathname.startsWith("/gig-economy") || pathname.startsWith("/b2b-marketing") || pathname.startsWith("/debt-management") || pathname.startsWith("/tax-compliance") || pathname.startsWith("/lifestyle")
+                      ? "text-emerald-600 dark:text-emerald-400"
+                      : "text-slate-600 hover:text-emerald-700 dark:text-slate-400 dark:hover:text-emerald-400"
+                  }`}
                 >
                   Calculators
-                  <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${activeDropdown === "calculators" ? "rotate-180 text-emerald-600" : ""}`} />
-                </button>
+                  <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${hoveredCalc ? "rotate-180" : ""}`} />
+                </Link>
 
-                {/* Dropdown Menu */}
-                {activeDropdown === "calculators" && (
-                    <div 
-                        className="absolute left-0 top-full mt-4 w-[700px] rounded-xl border border-slate-200 bg-white shadow-2xl shadow-slate-200/50 ring-1 ring-black/5 focus:outline-none dark:border-slate-800 dark:bg-slate-950 dark:shadow-none animate-in fade-in zoom-in-95 duration-200 overflow-hidden"
-                        onMouseLeave={() => setActiveDropdown(null)}
-                    >
-                        <div className="grid grid-cols-2 gap-x-2 gap-y-2 p-4 bg-slate-50/50 dark:bg-slate-900/50">
-                            {CATEGORIES.map((category) => {
-                                const Icon = CategoryIcons[category.id];
-                                const isCategoryActive = pathname.startsWith(`/${category.id}`);
-                                return (
-                                <div key={category.id} className={`group/item rounded-lg p-3 transition-all ${isCategoryActive ? "bg-white shadow-sm ring-1 ring-emerald-500/20 dark:bg-slate-900 dark:ring-emerald-500/20" : "hover:bg-white hover:shadow-sm hover:ring-1 hover:ring-slate-200 dark:hover:bg-slate-900 dark:hover:ring-slate-800"}`}>
-                                    <Link href={`/${category.id}`} className="block">
-                                        <div className="flex items-center gap-2 mb-1">
-                                            {Icon && <Icon className={`w-4 h-4 transition-colors ${isCategoryActive ? "text-emerald-600" : "text-slate-400 group-hover/item:text-emerald-600"}`} />}
-                                            <span className={`font-serif font-bold transition-colors ${isCategoryActive ? "text-emerald-700 dark:text-emerald-400" : "text-slate-900 dark:text-slate-100 group-hover/item:text-emerald-700 dark:group-hover/item:text-emerald-400"}`}>
-                                                {category.name}
-                                            </span>
-                                            <ArrowRight className={`w-3 h-3 text-slate-300 group-hover/item:text-emerald-500 opacity-0 group-hover/item:opacity-100 transition-all ml-auto ${isCategoryActive ? "text-emerald-500 opacity-100" : ""}`} />
-                                        </div>
-                                        <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-1 mb-2 pl-6">
-                                            {category.description}
-                                        </p>
-                                    </Link>
-                                    <ul className="space-y-1 pl-6 border-l-2 border-slate-100 dark:border-slate-800 group-hover/item:border-emerald-100 dark:group-hover/item:border-emerald-900/30 transition-colors ml-2">
-                                        {category.calculators.slice(0, 3).map(calc => {
-                                            const isCalcActive = pathname === calc.href;
-                                            return (
-                                            <li key={calc.id}>
-                                                <Link href={calc.href} className={`text-xs block py-0.5 truncate transition-colors ${isCalcActive ? "text-emerald-600 font-bold dark:text-emerald-400" : "text-slate-500 hover:text-emerald-600 hover:underline dark:text-slate-400 dark:hover:text-emerald-400"}`}>
-                                                    {calc.name}
-                                                </Link>
-                                            </li>
-                                        )})}
-                                    </ul>
-                                </div>
-                            )})}
+                {/* Mega Menu */}
+                {hoveredCalc && (
+                  <div className="absolute top-full left-0 w-[650px] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl p-6 grid grid-cols-2 gap-x-8 gap-y-8 animate-in fade-in zoom-in-95 duration-200 z-50">
+                    {CATEGORIES.map((category) => {
+                      const Icon = CategoryIcons[category.id];
+                      return (
+                        <div key={category.id} className="space-y-3">
+                          <Link href={`/${category.id}`} className="flex items-center gap-3 font-bold text-slate-900 dark:text-white hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors group">
+                             <div className="w-8 h-8 rounded-lg bg-emerald-50 dark:bg-emerald-900/30 flex items-center justify-center text-emerald-600 dark:text-emerald-400 group-hover:bg-emerald-100 dark:group-hover:bg-emerald-900/50 transition-colors">
+                                {Icon && <Icon className="w-5 h-5" />}
+                             </div>
+                             {category.name}
+                          </Link>
+                          <ul className="space-y-2 border-l border-slate-100 dark:border-slate-800 ml-4 pl-4">
+                            {category.calculators.map((calc) => (
+                              <li key={calc.id}>
+                                <Link 
+                                  href={calc.href}
+                                  className="text-sm text-slate-500 hover:text-emerald-600 dark:text-slate-400 dark:hover:text-emerald-400 block transition-colors"
+                                >
+                                  {calc.name}
+                                </Link>
+                              </li>
+                            ))}
+                          </ul>
                         </div>
-                        <div className="border-t border-slate-100 dark:border-slate-800 p-3 bg-white dark:bg-slate-950 flex justify-end">
-                            <Link href="/calculators" className="text-xs font-bold uppercase tracking-wider text-emerald-600 hover:text-emerald-700 dark:text-emerald-400 dark:hover:text-emerald-300 flex items-center gap-1">
-                                View Full Directory
-                                <ArrowRight className="w-3 h-3" />
-                            </Link>
-                        </div>
-                    </div>
+                      );
+                    })}
+                  </div>
                 )}
               </div>
 
-              <Link href="/about" className={`text-sm font-semibold transition-colors ${pathname === '/about' ? "text-emerald-600 dark:text-emerald-400" : "text-slate-600 hover:text-emerald-700 dark:text-slate-400 dark:hover:text-emerald-400"}`}>
-                Our Methodology
-              </Link>
+              {NAVIGATION_ITEMS.map((item) => (
+                <Link
+                  key={item.name}
+                  href={item.href}
+                  className={`text-sm font-semibold transition-colors ${
+                    pathname === item.href
+                      ? "text-emerald-600 dark:text-emerald-400"
+                      : "text-slate-600 hover:text-emerald-700 dark:text-slate-400 dark:hover:text-emerald-400"
+                  }`}
+                >
+                  {item.name}
+                </Link>
+              ))}
             </div>
           </div>
           
           <div className="flex items-center gap-4">
+              <Link 
+                href="/saved" 
+                className="hidden sm:inline-flex items-center justify-center p-2 text-slate-500 hover:text-emerald-600 dark:text-slate-400 dark:hover:text-emerald-400 transition-colors"
+                aria-label="Saved Calculations"
+              >
+                <History className="w-5 h-5" />
+              </Link>
+
               <button 
                 onClick={() => setIsSubscribeOpen(true)}
                 className="hidden sm:inline-flex h-10 items-center justify-center rounded-full bg-slate-900 px-6 text-sm font-bold text-white shadow-lg shadow-slate-900/10 hover:bg-emerald-600 hover:shadow-emerald-600/20 transition-all focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-emerald-400"
@@ -160,34 +156,56 @@ export function Navbar() {
         {/* Mobile Menu */}
         {isMenuOpen && (
             <div className="md:hidden border-t border-slate-200 bg-white dark:bg-slate-950 dark:border-slate-800 p-4 space-y-4 shadow-xl h-[calc(100vh-5rem)] overflow-y-auto">
-                 <Link href="/calculators" className="block text-lg font-serif font-bold text-slate-900 dark:text-slate-100" onClick={() => setIsMenuOpen(false)}>
-                    Calculators
-                 </Link>
-                 <div className="pl-4 space-y-4 border-l-2 border-slate-100 dark:border-slate-800">
-                     {CATEGORIES.map(cat => {
-                         const Icon = CategoryIcons[cat.id];
-                         const isCategoryActive = pathname.startsWith(`/${cat.id}`);
-                         return (
-                         <div key={cat.id}>
-                             <Link href={`/${cat.id}`} className={`flex items-center gap-2 text-sm font-bold mb-2 ${isCategoryActive ? "text-emerald-600 dark:text-emerald-400" : "text-slate-900 dark:text-slate-100"}`} onClick={() => setIsMenuOpen(false)}>
-                                 {Icon && <Icon className="w-4 h-4" />}
-                                 {cat.name}
-                             </Link>
-                             <div className="pl-6 space-y-2">
-                                {cat.calculators.map(c => {
-                                     const isCalcActive = pathname === c.href;
-                                     return (
-                                     <Link key={c.id} href={c.href} className={`block text-xs font-medium ${isCalcActive ? "text-emerald-600 dark:text-emerald-400" : "text-slate-500"}`} onClick={() => setIsMenuOpen(false)}>
-                                         {c.name}
-                                     </Link>
-                                )})}
-                             </div>
-                         </div>
-                     )})}
+                 <div className="space-y-2">
+                    <Link
+                       href="/calculators"
+                       className="block text-lg font-serif font-bold text-slate-900 dark:text-slate-100"
+                       onClick={() => setIsMenuOpen(false)}
+                    >
+                       Calculators
+                    </Link>
+                    <div className="pl-4 space-y-4 border-l-2 border-slate-100 dark:border-slate-800">
+                        {CATEGORIES.map((cat) => (
+                            <div key={cat.id}>
+                                <span className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1 block">{cat.name}</span>
+                                {cat.calculators.map((calc) => (
+                                    <Link
+                                        key={calc.id}
+                                        href={calc.href}
+                                        className="block py-1 text-slate-600 dark:text-slate-400 hover:text-emerald-600"
+                                        onClick={() => setIsMenuOpen(false)}
+                                    >
+                                        {calc.name}
+                                    </Link>
+                                ))}
+                            </div>
+                        ))}
+                    </div>
                  </div>
-                 <Link href="/about" className={`block text-lg font-serif font-bold ${pathname === '/about' ? "text-emerald-600" : "text-slate-900 dark:text-slate-100"}`} onClick={() => setIsMenuOpen(false)}>
-                    Methodology
+
+                 {NAVIGATION_ITEMS.map((item) => (
+                   <Link
+                     key={item.name}
+                     href={item.href}
+                     className={`block text-lg font-serif font-bold ${
+                       pathname === item.href
+                         ? "text-emerald-600 dark:text-emerald-400"
+                         : "text-slate-900 dark:text-slate-100"
+                     }`}
+                     onClick={() => setIsMenuOpen(false)}
+                   >
+                     {item.name}
+                   </Link>
+                 ))}
+                 
+                 <Link
+                    href="/saved"
+                    className="flex items-center gap-2 text-lg font-serif font-bold text-slate-900 dark:text-slate-100"
+                    onClick={() => setIsMenuOpen(false)}
+                 >
+                    <History className="w-5 h-5" /> Saved Calculations
                  </Link>
+
                  <button 
                     onClick={() => { setIsSubscribeOpen(true); setIsMenuOpen(false); }}
                     className="w-full h-12 rounded-lg bg-emerald-600 text-white text-base font-bold shadow-md"
@@ -239,7 +257,7 @@ export function Navbar() {
                                 value={email}
                                 onChange={(e) => setEmail(e.target.value)}
                                 placeholder="name@company.com"
-                                className="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm outline-none transition-shadow focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 dark:border-slate-700 dark:bg-slate-900 dark:focus:border-emerald-400"
+                                className="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm outline-none transition-shadow focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 dark:border-slate-700 dark:bg-slate-950 dark:focus:border-emerald-400"
                               />
                           </div>
                           <button 
@@ -249,7 +267,7 @@ export function Navbar() {
                           >
                               {subscribeStatus === "loading" ? "Processing..." : "Subscribe Free"}
                           </button>
-                          <p className="text-xs text-center text-slate-400 dark:text-slate-500">
+                          <p className="text-xs text-center text-slate-400 dark:text-slate-50">
                               No spam. Unsubscribe anytime. View <Link href="/privacy" className="underline hover:text-slate-900 dark:hover:text-slate-300">Privacy Policy</Link>.
                           </p>
                       </form>

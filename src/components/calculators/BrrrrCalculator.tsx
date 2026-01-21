@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { Home, Hammer, ArrowRightLeft, DollarSign, Repeat } from "lucide-react";
 import { InfoTooltip } from "@/components/ui/InfoTooltip";
 
@@ -20,28 +20,32 @@ export function BrrrrCalculator() {
   const [monthlyRent, setMonthlyRent] = useState<number>(2200);
   const [monthlyExpenses, setMonthlyExpenses] = useState<number>(500);
 
-  // Outputs
-  const [results, setResults] = useState<{
-    totalAllIn: number;
-    newLoanAmount: number;
-    cashLeftInDeal: number;
-    monthlyMortgage: number;
-    totalMonthlyCost: number;
-    monthlyCashFlow: number;
-    roi: number;
-    isInfinite: boolean;
-  } | null>(null);
-
+  // Load saved state on mount
   useEffect(() => {
-    calculate();
-  }, [purchasePrice, rehabCost, closingCosts, arv, refinanceLtv, interestRate, loanTerm, monthlyRent, monthlyExpenses]);
+    const saved = localStorage.getItem("finance_calc_latest_BRRRR Strategy");
+    if (saved) {
+      try {
+        const data = JSON.parse(saved);
+        if (data.purchasePrice) setPurchasePrice(Number(data.purchasePrice));
+        if (data.rehabCost) setRehabCost(Number(data.rehabCost));
+        if (data.closingCosts) setClosingCosts(Number(data.closingCosts));
+        if (data.arv) setArv(Number(data.arv));
+        if (data.refinanceLtv) setRefinanceLtv(Number(data.refinanceLtv));
+        if (data.interestRate) setInterestRate(Number(data.interestRate));
+        if (data.loanTerm) setLoanTerm(Number(data.loanTerm));
+        if (data.monthlyRent) setMonthlyRent(Number(data.monthlyRent));
+        if (data.monthlyExpenses) setMonthlyExpenses(Number(data.monthlyExpenses));
+      } catch (e) {
+        console.error("Failed to load saved state", e);
+      }
+    }
+  }, []);
 
-  // Use comma for thousands, round to integer
   const formatNumber = (val: number) => {
     return Math.round(val).toLocaleString("en-US");
   };
 
-  const calculate = () => {
+  const results = useMemo(() => {
     const totalAllIn = purchasePrice + rehabCost + closingCosts;
     const newLoanAmount = arv * (refinanceLtv / 100);
     const cashLeftInDeal = totalAllIn - newLoanAmount;
@@ -69,7 +73,7 @@ export function BrrrrCalculator() {
         roi = (annualCashFlow / cashLeftInDeal) * 100;
     }
 
-    setResults({
+    return {
       totalAllIn,
       newLoanAmount,
       cashLeftInDeal,
@@ -78,8 +82,8 @@ export function BrrrrCalculator() {
       monthlyCashFlow,
       roi,
       isInfinite
-    });
-  };
+    };
+  }, [purchasePrice, rehabCost, closingCosts, arv, refinanceLtv, interestRate, loanTerm, monthlyRent, monthlyExpenses]);
 
   return (
     <div className="space-y-12">
@@ -185,7 +189,7 @@ export function BrrrrCalculator() {
                         type="number"
                         value={monthlyRent}
                         onChange={(e) => setMonthlyRent(Math.max(0, Number(e.target.value)))}
-                        className="block w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-slate-900 dark:bg-slate-900 dark:border-slate-700 dark:text-white font-bold"
+                        className="block w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-slate-900 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 dark:bg-slate-900 dark:border-slate-700 dark:text-white font-bold"
                     />
                 </div>
                 <div className="space-y-2">
@@ -194,7 +198,7 @@ export function BrrrrCalculator() {
                         type="number"
                         value={monthlyExpenses}
                         onChange={(e) => setMonthlyExpenses(Math.max(0, Number(e.target.value)))}
-                        className="block w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-slate-900 dark:bg-slate-900 dark:border-slate-700 dark:text-white font-bold"
+                        className="block w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-slate-900 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 dark:bg-slate-900 dark:border-slate-700 dark:text-white font-bold"
                     />
                 </div>
             </div>
@@ -265,6 +269,7 @@ export function BrrrrCalculator() {
                     </div>
                 </div>
             </div>
+
         </div>
       </div>
     </div>
